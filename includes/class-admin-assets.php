@@ -14,7 +14,8 @@ class PK_Admin_Assets {
 	
 	public function enqueue_assets() {
 		$current_screen = get_current_screen();
-		if (!$current_screen || $current_screen->base !== 'dashboard') {
+		// 'dashboard-user' is het multisite-gebruikersdashboard (/wp-admin/user/).
+		if (!$current_screen || !in_array($current_screen->base, array('dashboard', 'dashboard-user'), true)) {
 			return;
 		}
 
