@@ -81,16 +81,18 @@ textarea:focus {
 }
 
 /* Core UI: buttons. !important hoort op elke declaratie: alleen op de basisregel
-   verslaat die onze eigen hover/focus/active. .button-secondary overal mee, zoals core. */
-.wp-core-ui .button,
+   verslaat die onze eigen hover/focus/active. .button-secondary overal mee, zoals core.
+   .wp-color-result (kleurkiezer) is uitgesloten: de gekozen kleur staat inline op die knop
+   en zou anders door background-color: transparent !important onzichtbaar worden. */
+.wp-core-ui .button:not(.wp-color-result),
 .wp-core-ui .button-secondary {
   color: var(--pkPurple) !important;
   border-color: var(--pkPurple) !important;
   background-color: transparent !important;
 }
 
-.wp-core-ui .button.hover,
-.wp-core-ui .button:hover,
+.wp-core-ui .button:not(.wp-color-result).hover,
+.wp-core-ui .button:not(.wp-color-result):hover,
 .wp-core-ui .button-secondary.hover,
 .wp-core-ui .button-secondary:hover {
   color: #fff !important;
@@ -98,8 +100,8 @@ textarea:focus {
   background-color: var(--pkPurpleActive) !important;
 }
 
-.wp-core-ui .button.focus,
-.wp-core-ui .button:focus,
+.wp-core-ui .button:not(.wp-color-result).focus,
+.wp-core-ui .button:not(.wp-color-result):focus,
 .wp-core-ui .button-secondary.focus,
 .wp-core-ui .button-secondary:focus {
   color: var(--pkPurpleActive) !important;
@@ -108,7 +110,7 @@ textarea:focus {
   box-shadow: 0 0 0 1px var(--pkPurple) !important;
 }
 
-.wp-core-ui .button:active,
+.wp-core-ui .button:not(.wp-color-result):active,
 .wp-core-ui .button-secondary:active {
   color: #fff !important;
   border-color: var(--pkPurpleActive) !important;
@@ -116,9 +118,9 @@ textarea:focus {
 }
 
 /* Ingedrukte state, bv. de weergaveschakelaar. */
-.wp-core-ui .button.active,
-.wp-core-ui .button.active:focus,
-.wp-core-ui .button.active:hover,
+.wp-core-ui .button:not(.wp-color-result).active,
+.wp-core-ui .button:not(.wp-color-result).active:focus,
+.wp-core-ui .button:not(.wp-color-result).active:hover,
 .wp-core-ui .button-secondary.active,
 .wp-core-ui .button-secondary.active:focus,
 .wp-core-ui .button-secondary.active:hover {
